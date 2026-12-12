@@ -32,8 +32,8 @@
         "locator": "Section 5, p. 45, second displayed lower bound in the paragraph defining the power-sum counting function",
         "path": "README.md",
         "prior_credit": "The one-summand case follows by counting powers. Paul Erdős and Kurt Mahler proved the two-summand lower bound for exponents greater than two. The source also credits Christopher Hooley with a two-summand asymptotic formula.",
-        "revision": "79905f05501069d05bb1e538b378f43f2df7cf41",
-        "sha256": "78020568cce9a62d98bc7734a83fd06c5485b22e10219d23921b8ba84714666f"
+        "revision": "1a3e2940f78dcfc48c30e7f2833c8ad60f322f78",
+        "sha256": "59fe829ddd264dc073fcca20df3b7aef85af337ca62071314865aa0e99aeb711"
       },
       "state": "preparing",
       "target_digest": "49c241dfc0373b10503ee8a8ea74f4201f6cafbfb13091aafeb06b7d6cfde0e0"
