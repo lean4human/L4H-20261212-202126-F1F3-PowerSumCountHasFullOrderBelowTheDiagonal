@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-202126-F1F3-PowerSumCountHasFullOrderBelowTheDiagonal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $m<k$, is there a real constant $c>0$, which may depend on $k$ and $m$, such that $$f_{k,m}(x)>c\\,x^{m/k}$$ for every sufficiently large $x$?",
+          "title": "Erdős and Graham’s lower bound question for sums with fewer terms than the exponent",
+          "value": "The exponent in the bound matches the order of the elementary upper bound from counting all possible tuples. The question asks whether distinct values still grow at that rate."
+        },
+        "zh": {
+          "statement": "对每对满足 $m<k$ 的正整数 $m,k$，是否存在可依赖 $k,m$ 的实常数 $c>0$，使得对所有充分大的 $x$ 都有 $$f_{k,m}(x)>c\\,x^{m/k}$$？",
+          "title": "埃尔德什与格雷厄姆关于少于指数个加项的幂和计数下界问题",
+          "value": "对所有可能的加项元组计数可得同指数的上界。本问关心合并相同的和之后，不同取值是否仍达到这个增长量级。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 5, p. 45, second displayed lower bound in the paragraph defining the power-sum counting function",
+        "path": "README.md",
+        "prior_credit": "The one-summand case follows by counting powers. Paul Erdős and Kurt Mahler proved the two-summand lower bound for exponents greater than two. The source also credits Christopher Hooley with a two-summand asymptotic formula.",
+        "revision": "79905f05501069d05bb1e538b378f43f2df7cf41",
+        "sha256": "78020568cce9a62d98bc7734a83fd06c5485b22e10219d23921b8ba84714666f"
+      },
+      "state": "preparing",
+      "target_digest": "49c241dfc0373b10503ee8a8ea74f4201f6cafbfb13091aafeb06b7d6cfde0e0"
+    }
+  }
 }
