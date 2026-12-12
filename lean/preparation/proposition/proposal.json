@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $m<k$",
+      "id": "strict-parameter-range",
+      "lean_fragment": "∀ k m : ℕ, 1 ≤ m → m < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $k,m$ and a nonnegative integer $x$, let $f_{k,m}(x)$ be the number of distinct nonnegative integers $n\\le x$ such that $n=a_1^k+\\cdots+a_m^k$ for some $a_1,\\ldots,a_m\\in\\mathbb{Z}_{\\ge 0}$. Zero summands and repeated summands are allowed.",
+      "id": "distinct-representable-values",
+      "lean_fragment": "let f : ℕ → ℕ → ℕ → ℕ := fun k m x =>\n  Set.ncard {n : ℕ | n ≤ x ∧ ∃ v : Fin m → ℕ,\n    n = Finset.univ.sum (fun i : Fin m => v i ^ k)};",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is there a real constant $c>0$, which may depend on $k$ and $m$",
+      "id": "positive-parameter-dependent-constant",
+      "lean_fragment": "∃ c : ℝ, 0 < c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every sufficiently large $x$?",
+      "id": "eventual-cutoff",
+      "lean_fragment": "∃ X : ℕ, ∀ x : ℕ, X ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_{k,m}(x)>c\\,x^{m/k}$$",
+      "id": "strict-power-lower-bound",
+      "lean_fragment": "c * Real.rpow (x : ℝ) ((m : ℝ) / (k : ℝ)) < (f k m x : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1a3e2940f78dcfc48c30e7f2833c8ad60f322f78",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the second question of Erdős Problem 323. For each exponent and each smaller positive number of summands, it asks for a bound on the number of distinct integers attained once the cutoff is sufficiently large.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 book. The single-summand case follows by counting powers. Paul Erdős and Kurt Mahler proved the lower bound for two summands when the exponent exceeds two. The book also credits Christopher Hooley with an asymptotic formula for two summands.",
+      "motivation": "Each summand’s base is bounded by the corresponding root of the cutoff. Counting all allowed tuples gives an upper bound. The question asks whether the number of distinct sums grows with the same exponent even when many tuples have the same sum.",
+      "statement": "For every pair of positive integers $m<k$, is there a real constant $c>0$, which may depend on $k$ and $m$, such that $$f_{k,m}(x)>c\\,x^{m/k}$$ for every sufficiently large $x$?",
+      "title": "Erdős and Graham’s lower bound question for sums with fewer terms than the exponent"
+    },
+    "zh": {
+      "contribution": "本条目形式化埃尔德什问题第三百二十三题的第二问。对每个指数以及每个小于它的正加项数，询问计数上限充分大时，不同整数和值的个数是否满足所求下界。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在一九八〇年的合著中提出本问。单个加项的情形可直接数出幂的个数。保罗·埃尔德什和库尔特·马勒证明了指数大于二时两个加项的下界。书中还记载克里斯托弗·胡利给出了两个加项情形的渐近公式。",
+      "motivation": "每个底数都至多是计数上限的相应次方根。对所有候选元组计数可得不同和值的上界。本问关心多个元组得到同一和值时，不同和值的个数是否仍达到这个增长量级。",
+      "statement": "对每对满足 $m<k$ 的正整数 $m,k$，是否存在可依赖 $k,m$ 的实常数 $c>0$，使得对所有充分大的 $x$ 都有 $$f_{k,m}(x)>c\\,x^{m/k}$$？",
+      "title": "埃尔德什与格雷厄姆关于少于指数个加项的幂和计数下界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-202126-F1F3-PowerSumCountHasFullOrderBelowTheDiagonal",
+  "review_scope": {
+    "boundary_cases": "The range starts at one summand and excludes equality of the summand count and exponent. The count includes the cutoff itself, and the all-zero tuple gives zero. Repeated bases are permitted.",
+    "correspondence": {
+      "conclusion": "For each admissible pair there is a positive real constant and a natural cutoff beyond which the count strictly exceeds that constant times the cutoff variable to the real exponent m divided by k.",
+      "correspondence": "The fixed Formal Conjectures declaration erdos_323.parts.ii bounds the real power by a multiple of the same count at infinity. Positivity lets one invert the multiplier, and taking half the resulting constant makes the eventual bound strict for positive cutoffs.",
+      "definitions": "The local function takes the cardinality of the set of natural numbers at most the cutoff that have an exact sum representation using the stated number of nonnegative powers.",
+      "hypotheses": "The variables k and m are natural numbers with one at most m and m strictly less than k. These hypotheses force k to be positive.",
+      "reviewer": "site-review-65_OsYgD8KygrISXN9Mhp73nVD9dnv7CstUi4LIc8-U",
+      "scope": "The review covers the full second question for every admissible pair. Page 46 and Erdős–Mahler’s binary-form result supply prior credit for two summands. Counting powers supplies the one-summand case.",
+      "source_statement": "Section 5, printed page 45 of Erdős and Graham’s 1980 book gives the requested inequality as the second display in the paragraph defining the power-sum count. This is the second question in Erdős Problems 323."
+    },
+    "dependencies": "Mathlib supplies natural-set cardinality, finite sums, natural powers and real powers. The upstream declaration is a fixed statement comparator. The cited literature supplies historical and partial-result credit.",
+    "domains": "The exponent, number of summands, cutoff, bases, and represented values are natural numbers. The comparison and the quotient in the real exponent take place in the real numbers.",
+    "nonvacuity": "One summand with exponent two is an admissible pair. For each natural threshold there are arbitrarily large cutoffs, and the power factor is positive for positive cutoffs.",
+    "preparer": "site-publication-1a3e2940f78dcfc48c30e7f2833c8ad60f322f78",
+    "reviewer": "site-review-65_OsYgD8KygrISXN9Mhp73nVD9dnv7CstUi4LIc8-U",
+    "source_sha256": "59fe829ddd264dc073fcca20df3b7aef85af337ca62071314865aa0e99aeb711",
+    "target_digest": "49c241dfc0373b10503ee8a8ea74f4201f6cafbfb13091aafeb06b7d6cfde0e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 5, p. 45, second displayed lower bound in the paragraph defining the power-sum counting function",
+    "path": "README.md",
+    "prior_credit": "The one-summand case follows by counting powers. Paul Erdős and Kurt Mahler proved the two-summand lower bound for exponents greater than two. The source also credits Christopher Hooley with a two-summand asymptotic formula.",
+    "revision": "1a3e2940f78dcfc48c30e7f2833c8ad60f322f78",
+    "sha256": "59fe829ddd264dc073fcca20df3b7aef85af337ca62071314865aa0e99aeb711"
+  },
+  "source_digest": "59fe829ddd264dc073fcca20df3b7aef85af337ca62071314865aa0e99aeb711",
+  "sources": {
+    "README.md": {
+      "sha256": "59fe829ddd264dc073fcca20df3b7aef85af337ca62071314865aa0e99aeb711"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet f : ℕ → ℕ → ℕ → ℕ := fun k m x =>\n  Set.ncard {n : ℕ | n ≤ x ∧ ∃ v : Fin m → ℕ,\n    n = Finset.univ.sum (fun i : Fin m => v i ^ k)};\n∀ k m : ℕ, 1 ≤ m → m < k →\n  ∃ c : ℝ, 0 < c ∧ ∃ X : ℕ, ∀ x : ℕ, X ≤ x →\n    c * Real.rpow (x : ℝ) ((m : ℝ) / (k : ℝ)) < (f k m x : ℝ)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "49c241dfc0373b10503ee8a8ea74f4201f6cafbfb13091aafeb06b7d6cfde0e0"
+  },
+  "target_id": "proposition"
+}

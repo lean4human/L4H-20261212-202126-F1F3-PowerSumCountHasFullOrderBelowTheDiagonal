@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero summand count and the case m equal to k are excluded. For exponent one there are no admissible pairs.",
+      "clause": "strict-parameter-range",
+      "conclusion": "The lower-bound obligation applies to each pair satisfying both inequalities.",
+      "definitions": "The variable k is the exponent and m is the number of summands.",
+      "dependencies": "The natural-number inequalities imply that k is at least two.",
+      "hypotheses": "The target requires one at most m and m strictly less than k.",
+      "nonvacuity": "The pair with m equal to one and k equal to two is admissible.",
+      "quantifiers": "The target quantifies over every pair of natural numbers k and m.",
+      "scope_and_credit": "The range is the second question on printed page 45. Landau’s two-square result concerns the neighboring diagonal case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tuple can contain zeros or repeated entries. The inclusive bound admits a representable integer equal to x.",
+      "clause": "distinct-representable-values",
+      "conclusion": "Every eligible integer contributes one to the count. For instance, at a cutoff of at least nine, the two orders of one cubed plus two cubed both contribute the same value nine.",
+      "definitions": "The sum over Finset.univ uses exactly m slots and raises each entry to the kth power. Set.ncard counts the resulting set of eligible values of n.",
+      "dependencies": "The set is a subset of the finite natural interval from zero through x. The upstream function Erdos323.f uses the same membership condition and cardinality.",
+      "hypotheses": "Membership requires n at most x and equality with the sum of the powers.",
+      "nonvacuity": "The all-zero tuple represents zero at every natural cutoff for each admissible pair.",
+      "quantifiers": "For each cutoff, membership of a given n requires at least one function from Fin m to the natural numbers.",
+      "scope_and_credit": "Page 45 defines the count of represented integers. Page 46 introduces a separate function to count solutions of the representation equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity condition excludes zero and negative constants.",
+      "clause": "positive-parameter-dependent-constant",
+      "conclusion": "A single positive c for that pair must work at every cutoff beyond the chosen threshold.",
+      "definitions": "The witness c is a real number constrained by zero strictly less than c.",
+      "dependencies": "The Big O comparison in the fixed upstream declaration allows its multiplier to depend on k and m.",
+      "hypotheses": "The witness is required for every pair satisfying the strict parameter range.",
+      "nonvacuity": "Once x is at least one, the constant multiplies a strictly positive real power.",
+      "quantifiers": "The constant is chosen after k and m and before the threshold and cutoff variable.",
+      "scope_and_credit": "The second question permits a constant for each pair. The two-summand literature provides such a constant for that special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold itself belongs to the tail. Increasing the threshold to at least one preserves the eventual claim.",
+      "clause": "eventual-cutoff",
+      "conclusion": "The inequality must hold on the entire tail of natural cutoffs.",
+      "definitions": "The variable x is the same cutoff used in the definition of the count and in the real power.",
+      "dependencies": "This tail condition is eventuality at infinity on the natural numbers. For real cutoffs, taking floors preserves the count and changes the lower-bound constant by at most a fixed positive factor.",
+      "hypotheses": "The comparison applies whenever X is at most x.",
+      "nonvacuity": "For every natural X, the cutoffs X plus any natural number satisfy the threshold condition.",
+      "quantifiers": "After the constant is chosen, the target requires a natural threshold X and checks every natural x at or above X.",
+      "scope_and_credit": "The book asks for the bound at every sufficiently large cutoff, as does Bloom’s second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict display on page 45 is preserved. From an eventual weak bound with a positive constant, halving the constant yields strictness at x at least one.",
+      "clause": "strict-power-lower-bound",
+      "conclusion": "The product of c and the stated real power is strictly smaller than the number of distinct eligible values.",
+      "definitions": "Real.rpow acts on the real cast of x with exponent the real quotient of m by k. The count is cast to a real number for comparison.",
+      "dependencies": "Because both functions are nonnegative on the positive tail, the frozen lower bound and the upstream Big O statement are equivalent by rescaling.",
+      "hypotheses": "The parameter range makes the real quotient strictly between zero and one. A positive lower-bound constant is required.",
+      "nonvacuity": "The lower-bound expression grows without bound as x increases for every admissible pair.",
+      "quantifiers": "For every x in the selected tail, the same c appears on the lower side of the strict inequality.",
+      "scope_and_credit": "With one summand the count is one plus the floor of the kth root of the cutoff, since zero is included. The Erdős–Mahler and Hooley results cited on page 46 concern two summands.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26c614e336018e3639459aab7236f0faa8e0daa42315ed8e02bf0e891b4760d1",
+  "repository": "lean4human/L4H-20261212-202126-F1F3-PowerSumCountHasFullOrderBelowTheDiagonal",
+  "reviewer_operation": "site-review-65_OsYgD8KygrISXN9Mhp73nVD9dnv7CstUi4LIc8-U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed page 45, Erdős and Graham define the count of integers up to the cutoff and then display the strict lower bound for fewer summands than the exponent. Bloom states this bound as the second question of Erdős Problem 323. The epsilon in the neighboring display belongs to the diagonal question. The frozen target recovers the full second question with its natural domains, set cardinality, strict parameter range, positive pair-dependent constant, and eventual strict inequality. The local copy of FormalConjectures/ErdosProblems/323.lean matches blob 9c8ae6432097d764ab4d2b9107ae087376ed93ea at the supplied commit 9bc65daced6ad17f08f3fada894af359ce75c38b. Its erdos_323.parts.ii uses the same count at natural cutoffs. Take a positive Big O multiplier C and choose the strict lower-bound constant to be one over twice C for cutoffs at least one. Conversely the strict bound gives a Big O multiplier of one over the positive lower-bound constant. Natural cutoffs preserve the eventual assertion for real cutoffs. At any real cutoff at least two, its floor has the same set of represented integers and is at least half the real cutoff. The resulting loss is a positive factor depending only on the exponent and number of summands. Erdős and Mahler’s estimate on pages 134–135 applies to the sum of two like powers through a sector with positive bases. Page 46 of the book credits Hooley with a two-summand asymptotic, and its bibliography identifies the 1964 paper. The saved Erdős–Mahler citation has the scope of a partial result, and the catalog citation records its dated status. Both the English and Chinese frozen statements and assumptions match the saved revision. KaTeX 0.19.1 rendered all 25 formula occurrences across these four fields.",
+  "source_digest": "59fe829ddd264dc073fcca20df3b7aef85af337ca62071314865aa0e99aeb711",
+  "target_id": "proposition"
+}

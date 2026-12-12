@@ -24,6 +24,30 @@
           "value": "对所有可能的加项元组计数可得同指数的上界。本问关心合并相同的和之后，不同取值是否仍达到这个增长量级。"
         }
       },
+      "review": {
+        "boundary_cases": "The range starts at one summand and excludes equality of the summand count and exponent. The count includes the cutoff itself, and the all-zero tuple gives zero. Repeated bases are permitted.",
+        "correspondence": {
+          "conclusion": "For each admissible pair there is a positive real constant and a natural cutoff beyond which the count strictly exceeds that constant times the cutoff variable to the real exponent m divided by k.",
+          "correspondence": "The fixed Formal Conjectures declaration erdos_323.parts.ii bounds the real power by a multiple of the same count at infinity. Positivity lets one invert the multiplier, and taking half the resulting constant makes the eventual bound strict for positive cutoffs.",
+          "definitions": "The local function takes the cardinality of the set of natural numbers at most the cutoff that have an exact sum representation using the stated number of nonnegative powers.",
+          "hypotheses": "The variables k and m are natural numbers with one at most m and m strictly less than k. These hypotheses force k to be positive.",
+          "reviewer": "site-review-65_OsYgD8KygrISXN9Mhp73nVD9dnv7CstUi4LIc8-U",
+          "scope": "The review covers the full second question for every admissible pair. Page 46 and Erdős–Mahler’s binary-form result supply prior credit for two summands. Counting powers supplies the one-summand case.",
+          "source_statement": "Section 5, printed page 45 of Erdős and Graham’s 1980 book gives the requested inequality as the second display in the paragraph defining the power-sum count. This is the second question in Erdős Problems 323."
+        },
+        "dependencies": "Mathlib supplies natural-set cardinality, finite sums, natural powers and real powers. The upstream declaration is a fixed statement comparator. The cited literature supplies historical and partial-result credit.",
+        "domains": "The exponent, number of summands, cutoff, bases, and represented values are natural numbers. The comparison and the quotient in the real exponent take place in the real numbers.",
+        "evidence": {
+          "audit_sha256": "f8ef67091e3f018916ad9b056b869245d2d8b3e8817e32dc5255bc2501ef91a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26c614e336018e3639459aab7236f0faa8e0daa42315ed8e02bf0e891b4760d1"
+        },
+        "nonvacuity": "One summand with exponent two is an admissible pair. For each natural threshold there are arbitrarily large cutoffs, and the power factor is positive for positive cutoffs.",
+        "preparer": "site-publication-1a3e2940f78dcfc48c30e7f2833c8ad60f322f78",
+        "reviewer": "site-review-65_OsYgD8KygrISXN9Mhp73nVD9dnv7CstUi4LIc8-U",
+        "source_sha256": "59fe829ddd264dc073fcca20df3b7aef85af337ca62071314865aa0e99aeb711",
+        "target_digest": "49c241dfc0373b10503ee8a8ea74f4201f6cafbfb13091aafeb06b7d6cfde0e0"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "1a3e2940f78dcfc48c30e7f2833c8ad60f322f78",
         "sha256": "59fe829ddd264dc073fcca20df3b7aef85af337ca62071314865aa0e99aeb711"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49c241dfc0373b10503ee8a8ea74f4201f6cafbfb13091aafeb06b7d6cfde0e0"
     }
   }
